@@ -66,3 +66,34 @@
    collapsing the absolutely-positioned canvas to its intrinsic 300x150. */
 .t2-quote>.t2-quote-shader{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.7;pointer-events:none}
 .t2-quote>*:not(.t2-quote-shader){position:relative;z-index:1}
+
+/* ============ AFTER-DARK INTENSITY LAYER — THEME 02 ============ */
+.t2{isolation:isolate}
+.t2::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(40vw 40vw at 85% 22%, rgba(212,182,139,.11), transparent 62%),
+    radial-gradient(34vw 34vw at 10% 78%, rgba(238,141,122,.10), transparent 60%),
+    radial-gradient(28vw 28vw at 55% 5%, rgba(150,90,60,.12), transparent 65%);
+  animation:orbDrift 28s ease-in-out infinite alternate}
+
+/* gold metal treatment */
+.t2-gold{background:linear-gradient(135deg,#efdba9 0%,#d4b68b 45%,#b98d55 100%);color:#1b1411}
+.t2-gold:hover{box-shadow:0 12px 36px -10px rgba(212,182,139,.7)}
+.t2-card:hover{box-shadow:0 26px 54px -16px rgba(238,141,122,.42)}
+.t2-featured-card:hover h3{text-shadow:0 0 26px rgba(212,182,139,.45)}
+
+/* gold glow on accent type */
+.t2-hero-copy h1 em,.t2 h2 em,.t2-manifesto em{text-shadow:0 0 36px rgba(212,182,139,.42)}
+
+/* editor's note — bokeh plate under the shader */
+.t2-quote{background:
+  linear-gradient(rgba(27,20,17,.74),rgba(27,20,17,.8)),
+  url('/velvet/bokeh-rose.jpg') center/cover no-repeat}
+
+/* dialog ambient */
+.t2-dialog{box-shadow:0 44px 130px -34px #000,0 0 100px -50px rgba(212,182,139,.5)}
+
+@media(prefers-reduced-motion:reduce){
+  .t2::before{animation:none}
+  .t2-gold:hover,.t2-card:hover{box-shadow:none}
+}
