@@ -60,3 +60,9 @@
   .t2-stats-grid{grid-template-columns:1fr}
   .t2-stats-grid>div{padding:28px 22px}
 }
+
+/* ============ FIX: quote shader must fill the section ============ */
+/* .t2-quote>*{position:relative} (same specificity, later in file) was
+   collapsing the absolutely-positioned canvas to its intrinsic 300x150. */
+.t2-quote>.t2-quote-shader{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.7;pointer-events:none}
+.t2-quote>*:not(.t2-quote-shader){position:relative;z-index:1}
