@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
  * Counter — counts up to `to` when scrolled into view.
  * Renders the final value immediately under prefers-reduced-motion.
  */
-export default function Counter({ to, suffix = '', duration = 1500 }: { to: number; suffix?: string; duration?: number }) {
+export default function Counter({ to, suffix = '', duration = 1500, compact = false }: { to: number; suffix?: string; duration?: number; compact?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null)
   const [value, setValue] = useState(0)
 
@@ -39,9 +39,13 @@ export default function Counter({ to, suffix = '', duration = 1500 }: { to: numb
     return () => { observer.disconnect(); cancelAnimationFrame(raf) }
   }, [to, duration])
 
+  const display = compact && value >= 1000
+    ? `${(value / 1000).toFixed(1).replace(/\.0$/, '')}K`
+    : value.toLocaleString('en-US')
+
   return (
     <span ref={ref} className="counter">
-      {value.toLocaleString('en-US')}
+      {display}
       {suffix && <em className="counter-suffix">{suffix}</em>}
     </span>
   )

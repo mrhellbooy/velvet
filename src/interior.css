@@ -141,3 +141,44 @@ html{scrollbar-width:thin;scrollbar-color:#4a3a35 #141212}
   .testimonial:hover{transform:none!important}
   .press-name:hover{transform:none!important}
 }
+
+/* ============ LAYOUT FIXES ============ */
+/* Numbers never wrap; keep the band readable at mid widths */
+.stat strong{white-space:nowrap;font-size:clamp(36px,4vw,58px)}
+
+/* Tighten stacked section spacing */
+.stats-band{margin-top:84px}
+.testimonials{margin-top:84px}
+.testimonials + .membership-section{margin-top:72px}
+
+/* Section-level reveals: drop the blur (GPU-heavy on big blocks),
+   keep the rise — card-level reveals keep their blur */
+.editorial-section.will-reveal,.creators-section.will-reveal,.membership-section.will-reveal,.journal-teaser.will-reveal,.listening-section.will-reveal{filter:none}
+
+/* Marquee: no text selection, tighter on phones */
+.home-marquee{user-select:none;-webkit-user-select:none}
+
+/* Tablet: stats 2-up, testimonials stack */
+@media (max-width:960px){
+  .stats-band,.testimonials{margin-top:64px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat{border-top:1px solid #37302e}
+  .stat:nth-child(1),.stat:nth-child(2){border-top:0}
+  .stat:nth-child(odd){border-left:0}
+  .testimonials-grid{grid-template-columns:1fr}
+  .testimonials + .membership-section{margin-top:60px}
+}
+
+/* Phone: single column everything */
+@media (max-width:560px){
+  .stats-grid{grid-template-columns:1fr}
+  .stat{border-left:0;padding:24px 4px}
+  .stat:nth-child(1){border-top:0}
+  .press-strip{padding-top:22px;gap:14px}
+  .press-label{width:100%}
+  .press-names{gap:18px}
+  .press-name--serif,.press-name--italic{font-size:17px}
+  .home-marquee-item{font-size:10.5px;letter-spacing:.2em;gap:20px;padding-right:20px}
+  .testimonial{padding:24px 20px}
+  .testimonial blockquote{font-size:16.5px}
+}

@@ -233,7 +233,7 @@ function App() {
         <div className="stats-grid">
           <div className="stat"><strong><Counter to={128} /></strong><span>films in rotation</span></div>
           <div className="stat"><strong><Counter to={46} /></strong><span>independent creators</span></div>
-          <div className="stat"><strong><Counter to={12400} suffix="+" /></strong><span>members, concept</span></div>
+          <div className="stat"><strong><Counter to={12400} suffix="+" compact /></strong><span>members, concept</span></div>
           <div className="stat"><strong><Counter to={92} suffix="%" /></strong><span>return after dark</span></div>
         </div>
       </section>
