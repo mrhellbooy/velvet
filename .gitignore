@@ -1,0 +1,7 @@
+# CI staging directory (created during workflow runs)
+_site/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
