@@ -182,3 +182,31 @@ html{scrollbar-width:thin;scrollbar-color:#4a3a35 #141212}
   .testimonial{padding:24px 20px}
   .testimonial blockquote{font-size:16.5px}
 }
+
+/* ============ AGENT LAYER: LAURELS + FULL-BLEED BREAK ============ */
+.laurels{display:flex;align-items:center;justify-content:center;gap:clamp(26px,5vw,66px);flex-wrap:wrap;padding:46px 24px 34px;margin-top:34px;position:relative;background:linear-gradient(rgba(16,14,14,.88),rgba(16,14,14,.92)),url('/velvet/fullbleed-velvet.jpg') center 30%/cover;border:1px solid #2a2422;border-radius:4px}
+.laurel{display:flex;align-items:center;gap:13px}
+.laurel-branch{width:30px;height:60px;color:#c98d7b;flex:none;opacity:.92}
+.laurel-branch--r{transform:scaleX(-1)}
+.laurel div{display:flex;flex-direction:column;gap:5px;text-align:left}
+.laurel strong{font-family:'Clash Display','Manrope',sans-serif;font-size:12.5px;letter-spacing:.13em;color:#f5ebe5;font-weight:600;white-space:nowrap}
+.laurel span{font-size:9px;letter-spacing:.18em;color:#9a8b84;font-weight:700;white-space:nowrap}
+.laurels-note{display:block;width:100%;text-align:center;font-size:8.5px;letter-spacing:.22em;color:#6b605c;font-weight:800;margin-top:4px}
+
+.fullbleed{position:relative;min-height:clamp(360px,50vw,540px);display:flex;align-items:center;overflow:hidden;margin-top:96px;border-block:1px solid #2a2422}
+.fullbleed>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.fullbleed-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,12,.93) 0%,rgba(14,12,12,.74) 42%,rgba(14,12,12,.25) 74%,rgba(14,12,12,.55) 100%),linear-gradient(0deg,rgba(14,12,12,.6),transparent 42%)}
+.fullbleed-copy{position:relative;width:min(100% - 96px,1424px);margin-inline:auto;padding:clamp(42px,6vw,86px) 0}
+.fullbleed blockquote{margin:16px 0 20px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4.2vw,54px);line-height:1.16;letter-spacing:-.02em;color:#fff6f2;font-weight:400}
+.fullbleed blockquote em{color:#ee907d}
+.fullbleed-copy>span{font-size:9.5px;letter-spacing:.22em;color:#a99a93;font-weight:800}
+.fullbleed.will-reveal{filter:none}
+
+@media (max-width:640px){
+  .laurels{padding:34px 16px 26px;gap:22px}
+  .laurel strong{font-size:11px;white-space:normal}
+  .laurel span{white-space:normal}
+  .fullbleed{margin-top:64px}
+  .fullbleed-copy{width:min(100% - 44px,1424px)}
+}
+@media (prefers-reduced-motion: reduce){.fullbleed{scroll-margin-top:0}}
