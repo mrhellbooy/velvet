@@ -1,0 +1,65 @@
+name: CI/CD — Build & Deploy to GitHub Pages
+
+# Builds the static site and deploys it to GitHub Pages on every push to main.
+# Published at: https://mrhellbooy.github.io/velvet/
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # manual run from the Actions tab
+
+# Least-privilege token permissions for the official Pages deployment flow
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deployments race: queue them instead of cancelling a live one
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # Static site, no build step — stage exactly what gets published
+      - name: Prepare site artifact
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r css js assets _site/
+          echo "Staged files:"
+          find _site -type f | sort
+
+      - name: Sanity check
+        run: |
+          test -f _site/index.html
+          test -f _site/css/style.css
+          test -f _site/js/main.js
+          test -f _site/assets/img/hero-noir.jpg
+          grep -q 'data-theme' _site/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
