@@ -15,3 +15,74 @@
 .hero-copy{animation:heroWelcome .8s ease-out both}.hero-feature{animation:heroWelcome .85s .18s ease-out both}@keyframes heroWelcome{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}.film-image img,.creator-card img{will-change:transform}.category-pill,.collection-card,.creator-card,.primary-cta,.outline-cta{touch-action:manipulation}
 @media(max-width:700px){.mood-section{padding-top:75px}.home-mood-grid{grid-template-columns:1fr;gap:12px;margin-top:25px}.home-mood-card{height:190px}.mood-section+.editorial-section{margin-top:75px}.hero-copy,.hero-feature{animation:none}}
 @media(prefers-reduced-motion:reduce){.hero-copy,.hero-feature{animation:none}.home-mood-card img{transition:none}}
+
+/* ============ PREMIUM MOTION LAYER — THEME 01 ============ */
+/* Fontshare Clash Display for micro-typography (kickers, labels, strips) */
+.eyebrow,.section-kicker,.top-strip,.discovery-center,.film-tag,.item-total,.pricing-label,.mood-count,.benefit-number,.footer-bottom,.hero-feature small{font-family:'Clash Display','Manrope',sans-serif}
+
+/* Reveal upgrade: silk rise + blur, expo easing (overrides .will-reveal above) */
+.will-reveal{opacity:0;transform:translateY(34px);filter:blur(7px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s cubic-bezier(.16,1,.3,1)}
+.will-reveal.visible{opacity:1;transform:translateY(0);filter:blur(0)}
+
+/* Column cascade on film grids + card rows */
+.film-grid>.film-card:nth-child(4n+2){transition-delay:.07s}
+.film-grid>.film-card:nth-child(4n+3){transition-delay:.14s}
+.film-grid>.film-card:nth-child(4n+4){transition-delay:.21s}
+.creator-profile-grid>:nth-child(2){transition-delay:.08s}
+.creator-profile-grid>:nth-child(3){transition-delay:.16s}
+.creator-profile-grid>:nth-child(4){transition-delay:.24s}
+.benefits-grid>:nth-child(2){transition-delay:.08s}
+.benefits-grid>:nth-child(3){transition-delay:.16s}
+.benefits-grid>:nth-child(4){transition-delay:.24s}
+.home-mood-card:nth-child(2){transition-delay:.08s}
+.home-mood-card:nth-child(3){transition-delay:.16s}
+
+/* Membership perks cascade once the section reveals */
+.membership-section .membership-perks>div{opacity:0;transform:translateY(16px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.membership-section.visible .membership-perks>div{opacity:1;transform:none}
+.membership-section.visible .membership-perks>div:nth-child(2){transition-delay:.1s}
+.membership-section.visible .membership-perks>div:nth-child(3){transition-delay:.2s}
+.membership-section.visible .membership-perks>div:nth-child(4){transition-delay:.3s}
+
+/* Scroll parallax (values written by App.tsx on the document root) */
+.hero-photo{transform:translate3d(0,var(--hero-y,0px),0) scale(1.07);will-change:transform}
+.hero-copy{transform:translate3d(0,var(--hero-copy-y,0px),0);will-change:transform}
+
+/* Shader mounts */
+.hero-shader{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.5}
+.membership-shader{position:absolute;inset:0;pointer-events:none;opacity:.85;z-index:0}
+.membership-content,.membership-perks{position:relative;z-index:1}
+
+/* CTA light sweep + arrow slide */
+.primary-cta,.premium-button{position:relative;overflow:hidden;isolation:isolate}
+.primary-cta::after,.premium-button::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.42) 50%,transparent 68%);transform:translateX(-130%);transition:transform .75s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.primary-cta:hover::after,.premium-button:hover::after{transform:translateX(130%)}
+.primary-cta svg:last-child{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.primary-cta:hover svg:last-child{transform:translateX(5px)}
+
+/* Film card lift + shadow */
+.film-image{transition:transform .55s cubic-bezier(.16,1,.3,1),filter .4s,box-shadow .55s cubic-bezier(.16,1,.3,1)}
+.film-card:hover .film-image{transform:translateY(-6px);box-shadow:0 22px 44px rgba(0,0,0,.5)}
+
+/* Nav underline draw-in */
+.nav-link:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#f08b78;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.nav-link:hover:after,.nav-active:after{transform:scaleX(1)}
+
+/* Page arrival easing (overrides .page-enter above) */
+.page-enter{animation:pageArrival .6s cubic-bezier(.16,1,.3,1) both}
+
+/* Slim ember scrollbar */
+html{scrollbar-width:thin;scrollbar-color:#4a3a35 #141212}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#141212}
+::-webkit-scrollbar-thumb{background:#4a3a35;border-radius:8px;border:2px solid #141212}
+::-webkit-scrollbar-thumb:hover{background:#6b504a}
+
+/* Reduced motion: freeze everything in this layer */
+@media (prefers-reduced-motion: reduce){
+  .will-reveal,.will-reveal.visible{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;transition-delay:0s!important}
+  .membership-section .membership-perks>div{opacity:1!important;transform:none!important;transition:none!important;transition-delay:0s!important}
+  .hero-photo,.hero-copy{transform:none!important}
+  .page-enter{animation:none!important}
+  .primary-cta::after,.premium-button::after{display:none}
+}

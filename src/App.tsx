@@ -6,6 +6,7 @@ import { ArrowDown, ArrowRight, Bookmark, Check, ChevronDown, ChevronRight, Circ
 import './index.css'
 import './interior.css'
 import './more.css'
+import VelvetShader from './VelvetShader'
 
 type Film = { id: number; title: string; creator: string; image: string; duration: string; views: string; category: string; tag?: string; tone: string; description: string }
 
@@ -86,18 +87,29 @@ function App() {
       const visible = value > 0.13
       if (visible !== backVisibleRef.current) { backVisibleRef.current = visible; setShowBackToTop(visible) }
     }
+    const parallax = () => {
+      const y = Math.min(window.scrollY, 760)
+      const root = document.documentElement
+      root.style.setProperty('--hero-y', `${(y * 0.16).toFixed(1)}px`)
+      root.style.setProperty('--hero-copy-y', `${(y * -0.05).toFixed(1)}px`)
+    }
+    const resetParallax = () => {
+      document.documentElement.style.removeProperty('--hero-y')
+      document.documentElement.style.removeProperty('--hero-copy-y')
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const onScroll = () => updateProgress(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight))
+      const onScroll = () => { updateProgress(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight)); parallax() }
       window.addEventListener('scroll', onScroll, { passive: true }); onScroll()
-      return () => window.removeEventListener('scroll', onScroll)
+      return () => { window.removeEventListener('scroll', onScroll); resetParallax() }
     }
     const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.88, touchMultiplier: 1.15 })
     lenisRef.current = lenis
-    lenis.on('scroll', (event: { progress: number }) => updateProgress(event.progress))
+    lenis.on('scroll', (event: { progress: number }) => { updateProgress(event.progress); parallax() })
+    parallax()
     let frame = 0
     const raf = (time: number) => { lenis.raf(time); frame = requestAnimationFrame(raf) }
     frame = requestAnimationFrame(raf)
-    return () => { cancelAnimationFrame(frame); lenis.destroy(); lenisRef.current = null }
+    return () => { cancelAnimationFrame(frame); lenis.destroy(); lenisRef.current = null; resetParallax() }
   }, [])
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
@@ -171,6 +183,7 @@ function App() {
       <section className="hero-section" aria-label="Featured film">
         <div className="hero-photo" />
         <div className="hero-vignette" />
+        <VelvetShader className="hero-shader" tone="ember" speed={0.55} />
         <div className="hero-content wrap">
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-line" /> THE HOME OF BETTER NIGHTS</div>
@@ -212,7 +225,7 @@ function App() {
       <section className="journal-teaser wrap reveal"><div className="journal-teaser-image"><img src={img(34215537, 1100, 750)} alt="Filmmakers working with a camera on set" loading="lazy" /><span>THE VELVET JOURNAL / 006</span></div><div className="journal-teaser-copy"><div className="section-kicker"><span className="asterisk">✳</span> STORIES BEHIND THE FEELING</div><h2>There's more to the <em>story.</em></h2><p>Notes on light, atmosphere, curiosity, and the art of a night well spent. Go a little deeper with the velvet journal.</p><button className="outline-cta" onClick={() => navigate('journal')}>Read the journal <ArrowRight size={18} /></button></div></section>
 
       <section className="listening-section wrap reveal" aria-labelledby="listening-heading"><div><div className="section-kicker"><span className="asterisk">✳</span> THE LISTENING ROOM</div><h2 id="listening-heading">Stay for the <em>sound.</em></h2><p>A soundtrack for slowing down. Listen to a real audio sample while you explore.</p><small>Sample: SoundHelix Song 1 · streamed from SoundHelix</small></div><div className="listening-player"><span>01 / AUDIO SAMPLE</span><strong>SoundHelix Song 1</strong><p>Electronic · Sample track</p><audio controls preload="none" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">Your browser does not support audio playback.</audio><a href="https://www.soundhelix.com/" target="_blank" rel="noreferrer">About SoundHelix ↗</a></div></section>
-      <section className="membership-section wrap"><div className="membership-glow" /><div className="membership-content"><div className="section-kicker"><Crown size={15} fill="currentColor" /> THE VELVET EXPERIENCE</div><h2>Good things happen<br /><em>after dark.</em></h2><p>More of what moves you. Unlimited access to exclusive films, your favorite creators, and a world made just for you.</p><button className="primary-cta" onClick={() => setModal('premium')}>Enter velvet premium <ArrowRight size={18} /></button></div><div className="membership-perks"><div><span>01</span><p>Unlimited films</p></div><div><span>02</span><p>Exclusive originals</p></div><div><span>03</span><p>Ad-free always</p></div><div><span>04</span><p>Made for you</p></div></div></section>
+      <section className="membership-section wrap"><VelvetShader className="membership-shader" tone="ember" speed={0.4} /><div className="membership-glow" /><div className="membership-content"><div className="section-kicker"><Crown size={15} fill="currentColor" /> THE VELVET EXPERIENCE</div><h2>Good things happen<br /><em>after dark.</em></h2><p>More of what moves you. Unlimited access to exclusive films, your favorite creators, and a world made just for you.</p><button className="primary-cta" onClick={() => setModal('premium')}>Enter velvet premium <ArrowRight size={18} /></button></div><div className="membership-perks"><div><span>01</span><p>Unlimited films</p></div><div><span>02</span><p>Exclusive originals</p></div><div><span>03</span><p>Ad-free always</p></div><div><span>04</span><p>Made for you</p></div></div></section>
     </main> : page === 'journal' || page === 'help' ? <MorePages page={page} navigate={navigate} /> : <InteriorPages page={page} initialGenre={browseMood} films={films} creators={creatorList} saved={saved} toggleSave={toggleSave} openFilm={openFilm} navigate={navigate} chooseCreator={chooseCreator} openPremium={() => setModal('premium')} search={search} setSearch={setSearch} />}
     <button className={'back-to-top ' + (showBackToTop ? 'show' : '')} onClick={() => lenisRef.current ? lenisRef.current.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'auto' })} aria-label="Back to top"><ArrowRight size={18} /></button>
     <footer className="footer"><div className="wrap footer-main"><div className="footer-brand"><Logo onClick={() => navigate('home')} /><p>For your kind of curious.<br />A little more beautiful after dark.</p></div><div className="footer-links"><div><strong>EXPLORE</strong><button onClick={() => navigate('films')}>Films</button><button onClick={() => navigate('creators')}>Creators</button><button onClick={() => navigate('journal')}>Journal</button><button onClick={() => navigate('premium')}>Premium</button></div><div><strong>MORE</strong><button onClick={() => setModal('age')}>Adults only</button><button onClick={() => setModal('signin')}>Your account</button><button onClick={() => navigate('about')}>About velvet</button><button onClick={() => navigate('help')}>Help center</button></div></div><div className="footer-newsletter"><strong>STAY IN THE KNOW</strong><p>A little something good in your inbox.</p><form onSubmit={e => { e.preventDefault(); if (newsletterEmail.includes('@')) setNewsletterJoined(true) }}><input type="email" placeholder="Your email address" value={newsletterEmail} onChange={e => { setNewsletterEmail(e.target.value); setNewsletterJoined(false) }} aria-label="Newsletter email address" required /><button aria-label="Subscribe"><ArrowRight size={19} /></button></form>{newsletterJoined && <span className="newsletter-confirm"><Check size={13} /> Added to the demo list. No email will be sent.</span>}</div></div><div className="wrap footer-bottom"><span>© 2026 VELVET. ALL RIGHTS RESERVED.</span><span>MADE FOR ADULTS 18+ &nbsp; · &nbsp; EXPLORE RESPONSIBLY</span><span>THEME 01 / VELVET ✳</span></div></footer>
