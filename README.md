@@ -1,64 +1,27 @@
-# Velvet 2.0 — Two-Theme Edition
+# velvet. — interactive wireframe
 
-A completely hand-crafted, zero-dependency web project with **two full themes** — **Noir** (dark) and **Ivoire** (light). Pure HTML, CSS and vanilla JavaScript: no frameworks, no build step, no `node_modules`.
+A React/Vite prototype of an editorial streaming experience. Includes Discover, Films, Creators, My List, Premium, About, Journal and Help routes.
 
-## ✨ What's inside
+## Run locally
 
-| Area | Details |
-|---|---|
-| **Themes** | 2 complete themes, each with its own palette, shadows, glows, gradients and photography |
-| **Sections** | Sticky nav, hero (theme-swapped imagery + live chips), marquee, features, showcase gallery, pricing, testimonials, CTA, footer |
-| **Components** | Buttons (primary/ghost/light/outline), cards, eyebrow labels, badges, chips, quote blocks, price tables |
-| **Motion** | Scroll reveals (IntersectionObserver), hover micro-interactions, marquee, theme crossfade — all disabled under `prefers-reduced-motion` |
-| **A11y** | Contrast-checked palettes, visible focus rings, ARIA labels, keyboard-friendly menu, `aria-pressed` theme toggle |
-| **Responsive** | Mobile-first, breakpoints at 960 / 720 / 420 px |
-
-## 🎨 The two themes
-
-- **Noir** — deep charcoal `#0C0A10`, violet accents, glowing gradients, dark velvet hero photography.
-- **Ivoire** — warm cream `#F7F4EE`, richer violet for contrast, soft daylight photography.
-
-Switching is instant and persistent:
-
-- Toggle in the nav (or the hero "Switch theme" button).
-- Choice saved to `localStorage` (`velvet-theme`).
-- First visit honors `prefers-color-scheme`.
-- An inline head script applies the stored theme **before first paint** — no flash of the wrong theme.
-- `theme-color` meta updates so the browser chrome matches.
-
-## 📁 Structure
-
-```
-velvet/
-├── index.html          # Single page, all sections
-├── css/style.css       # Design tokens + both themes + components
-├── js/main.js          # Theme switch, mobile nav, scroll reveals
-├── assets/img/
-│   ├── hero-noir.jpg       # Noir hero (velvet, dramatic light)
-│   ├── hero-ivoire.jpg     # Ivoire hero (velvet, daylight)
-│   ├── showcase-emerald.jpg
-│   └── showcase-ivory.jpg
-└── README.md
+```sh
+npm ci
+npm run dev
+npm run build
 ```
 
-## 🚀 Run locally
+## Prototype and media notes
 
-Any static server works:
+- Titles, creators, view counts, film durations and membership claims are illustrative, not production catalog data. The video player streams category-based 1080p Pexels stock footage, not the named films. Its availability depends on the external host. Check the Pexels license and obtain appropriate rights before production use.
+- The listening room streams SoundHelix Song 1 as a sample; verify licensing with the rights holder before production use. Media is remotely hosted, not bundled or available offline.
+- Account, newsletter, payments and support interactions are UI demonstrations without a server. Saved items and mock sign-in are stored locally in the browser; age confirmation is not identity verification.
+- One Lenis instance handles wheel smoothing; reduced-motion users receive native scrolling. No CSS smooth scroll is layered on top.
+- Theme 02 is a separate recreation based on the supplied screenshot, not the original source. Use the on-screen switch to move between designs.
 
-```bash
-python3 -m http.server 4173 --bind 0.0.0.0
-# or
-npx serve .
-```
+## GitHub Pages deployment
 
-Then open `http://localhost:4173`. Opening `index.html` directly also works.
+The workflow in `.github/workflows/deploy.yml` type-checks, builds, and deploys pushes to `main` using GitHub Pages. In the repository settings, set Pages → Build and deployment → Source to **GitHub Actions**. For `mrhellbooy/velvet`, the intended URL is `https://mrhellbooy.github.io/velvet/` after a successful run. Change the `base` in `vite.config.ts` if the repository name changes.
 
-## 🛠 Customize
+Theme 02 includes reconstructed Browse, Creators, Live, Originals, Pricing, About, Help and demo account/application views, based on the supplied partial source and screenshot. Its persistent audio player streams a sample track. The Eros palette control is in its footer. These views are not the original missing source files. All accounts, live streams, pricing, creator applications, and safety operations are nonfunctional prototypes; no forms are transmitted or stored. Do not enter sensitive personal data.
 
-- **Colors:** edit the `[data-theme="noir"]` and `[data-theme="ivoire"]` token blocks at the top of `css/style.css`.
-- **Fonts:** Fraunces (display) + Inter (body), loaded from Google Fonts with system fallbacks.
-- **Content:** all copy lives in `index.html`.
-
-## 📄 License
-
-MIT — use it for anything.
+Theme 02 uses one Lenis instance for wheel scrolling, with a native reduced-motion fallback and automatic cleanup when switching designs. Its Field Notes are original editorial copy, not a real publication. Stock reels and SoundHelix audio are externally hosted; verify rights before production use.
