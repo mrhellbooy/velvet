@@ -1,7 +1,9 @@
-# CI staging directory (created during workflow runs)
-_site/
-
-# OS / editor noise
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
 .DS_Store
-Thumbs.db
-*.swp
+*.log
+
+.npm/
