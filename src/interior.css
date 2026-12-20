@@ -86,3 +86,58 @@ html{scrollbar-width:thin;scrollbar-color:#4a3a35 #141212}
   .page-enter{animation:none!important}
   .primary-cta::after,.premium-button::after{display:none}
 }
+
+/* ============ CONTENT & PREMIUM ADDITIONS — THEME 01 ============ */
+
+/* Marquee ticker */
+.home-marquee{overflow:hidden;border-bottom:1px solid #37302e;background:#151313;padding:15px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.home-marquee-track{display:flex;width:max-content;animation:homeMarq 36s linear infinite}
+.home-marquee:hover .home-marquee-track{animation-play-state:paused}
+.home-marquee-item{display:inline-flex;align-items:center;gap:34px;padding-right:34px;font-family:'Clash Display','Manrope',sans-serif;font-weight:600;font-size:12px;letter-spacing:.26em;color:#c9bcb5;white-space:nowrap}
+.home-marquee-item i{color:#ee8d7a;font-style:normal;font-size:14px;letter-spacing:0}
+@keyframes homeMarq{to{transform:translateX(-50%)}}
+
+/* Concept press strip */
+.press-strip{display:flex;align-items:center;gap:clamp(20px,4vw,54px);flex-wrap:wrap;padding:30px 0 6px}
+.press-label{font-family:'Clash Display','Manrope',sans-serif;font-size:9px;font-weight:700;letter-spacing:.24em;color:#635b58;white-space:nowrap}
+.press-names{display:flex;align-items:baseline;gap:clamp(20px,4vw,52px);flex-wrap:wrap}
+.press-name{color:#8f8580;transition:color .35s ease,transform .35s ease;cursor:default}
+.press-name:hover{color:#f0e3dc;transform:translateY(-2px)}
+.press-name--serif{font-family:'Playfair Display',Georgia,serif;font-size:21px;font-style:italic}
+.press-name--caps{font-size:12px;font-weight:800;letter-spacing:.18em}
+.press-name--italic{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-style:italic;font-weight:600}
+.press-name--wide{font-family:'Clash Display','Manrope',sans-serif;font-size:14px;font-weight:700;letter-spacing:.34em}
+
+/* Stats band with counters */
+.stats-band{margin-top:100px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #37302e;border-bottom:1px solid #37302e;margin-top:22px}
+.stat{padding:36px 26px 32px;border-left:1px solid #37302e;display:flex;flex-direction:column;gap:10px}
+.stat:first-child{border-left:0}
+.stat strong{font-family:'Clash Display','Manrope',sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,66px);line-height:1;color:#fcf6f1;letter-spacing:-.02em}
+.counter-suffix{font-style:normal;font-size:.5em;vertical-align:.5em;margin-left:3px;color:#ee907d}
+.stat span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#938984;font-weight:700}
+
+/* Testimonials */
+.testimonials{margin-top:100px}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.testimonial{margin:0;padding:32px 28px 26px;background:#181515;border:1px solid #2c2624;border-radius:4px;display:flex;flex-direction:column;gap:24px;transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1),filter .9s cubic-bezier(.16,1,.3,1),border-color .4s,box-shadow .5s}
+.testimonial:hover{transform:translateY(-6px);border-color:#4d3a34;box-shadow:0 24px 48px rgba(0,0,0,.45)}
+.testimonial blockquote{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:18.5px;line-height:1.55;color:#f4e9e3;font-style:italic}
+.testimonial figcaption{display:flex;align-items:center;gap:12px}
+.t-avatar{width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(140deg,#ee8d7a,#a44a3f);display:grid;place-items:center;font-size:12px;font-weight:800;color:#271a18;letter-spacing:.5px}
+.testimonial figcaption strong{display:block;font-size:13px;color:#fff}
+.testimonial figcaption small{font-size:11px;color:#8a807b}
+.testimonials-note{margin-top:18px;font-size:9px;letter-spacing:.18em;color:#635b58;font-weight:800}
+
+/* Kicker asterisk slow spin */
+.asterisk{display:inline-block;animation:asterSpin 14s linear infinite}
+@keyframes asterSpin{to{transform:rotate(360deg)}}
+
+/* Reduced motion for this layer */
+@media (prefers-reduced-motion: reduce){
+  .home-marquee-track{animation:none}
+  .asterisk{animation:none}
+  .testimonial{transition:none!important}
+  .testimonial:hover{transform:none!important}
+  .press-name:hover{transform:none!important}
+}

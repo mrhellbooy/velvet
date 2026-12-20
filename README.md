@@ -37,3 +37,14 @@ An original animation layer on top of the prototype:
 - **Type** — Clash Display (free, [Fontshare](https://fontshare.com)) for kickers, labels and strips.
 
 Design inspiration for the motion language: [godly.website](https://godly.website) and the shader/component catalogs at [scrolltide.co](https://scrolltide.co). All shader code here is original.
+
+## Content & premium additions
+
+- **Intro splash** — "velvet." wordmark blur-in, once per session, skipped under reduced motion
+- **Film grain** — animated SVG-noise overlay across both themes (cinema texture)
+- **Marquee ticker** — infinite dual-track strip under the hero, pauses on hover
+- **Concept press strip** — fictional outlets (Nocturne, The Midnight Post, frame&co…), labeled as concept
+- **Stats band** — animated count-up figures (IntersectionObserver, cubic easing), labeled concept figures
+- **Testimonials** — three illustrative member quotes, fictional, clearly marked
+- **Theme 02 numbers** — gold stats grid before the editor's-quote section
+- **Magnetic CTAs** — pointer-following micro-transform on primary buttons (fine pointers only)

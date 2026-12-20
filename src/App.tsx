@@ -7,6 +7,7 @@ import './index.css'
 import './interior.css'
 import './more.css'
 import VelvetShader from './VelvetShader'
+import Counter from './Counter'
 
 type Film = { id: number; title: string; creator: string; image: string; duration: string; views: string; category: string; tag?: string; tone: string; description: string }
 
@@ -198,6 +199,8 @@ function App() {
       </section>
 
       <section className="discovery-bar wrap"><div><span className="live-indicator" /> Curated for the curious</div><div className="discovery-center">A DIFFERENT KIND OF AFTER DARK</div><button onClick={() => goTo('films')}>Scroll to explore <ArrowDown size={15} /></button></section>
+      <div className="home-marquee" aria-hidden="true"><div className="home-marquee-track">{[0, 1].map(rep => ['A LITTLE MORE BEAUTIFUL AFTER DARK', 'CURATED AFTER-HOURS CINEMA', 'FOR YOUR KIND OF CURIOUS', 'ORIGINAL FILMS · ORIGINAL VOICES'].map((word, i) => <span className="home-marquee-item" key={`${rep}-${i}`}>{word}<i>✳</i></span>))}</div></div>
+      <div className="press-strip wrap reveal" aria-label="Concept press mentions"><span className="press-label">CONCEPT PRESS / AS SEEN IN</span><div className="press-names"><span className="press-name press-name--serif">Nocturne</span><span className="press-name press-name--caps">THE MIDNIGHT POST</span><span className="press-name press-name--italic">frame&amp;co</span><span className="press-name press-name--wide">AFTERGLOW</span><span className="press-name press-name--serif">Late Edition</span></div></div>
 
       <section className="film-section wrap" id="films">
         <div className="section-kicker"><span className="asterisk">✳</span> THE COLLECTION <span className="section-index">/ 001</span></div>
@@ -225,6 +228,24 @@ function App() {
       <section className="journal-teaser wrap reveal"><div className="journal-teaser-image"><img src={img(34215537, 1100, 750)} alt="Filmmakers working with a camera on set" loading="lazy" /><span>THE VELVET JOURNAL / 006</span></div><div className="journal-teaser-copy"><div className="section-kicker"><span className="asterisk">✳</span> STORIES BEHIND THE FEELING</div><h2>There's more to the <em>story.</em></h2><p>Notes on light, atmosphere, curiosity, and the art of a night well spent. Go a little deeper with the velvet journal.</p><button className="outline-cta" onClick={() => navigate('journal')}>Read the journal <ArrowRight size={18} /></button></div></section>
 
       <section className="listening-section wrap reveal" aria-labelledby="listening-heading"><div><div className="section-kicker"><span className="asterisk">✳</span> THE LISTENING ROOM</div><h2 id="listening-heading">Stay for the <em>sound.</em></h2><p>A soundtrack for slowing down. Listen to a real audio sample while you explore.</p><small>Sample: SoundHelix Song 1 · streamed from SoundHelix</small></div><div className="listening-player"><span>01 / AUDIO SAMPLE</span><strong>SoundHelix Song 1</strong><p>Electronic · Sample track</p><audio controls preload="none" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">Your browser does not support audio playback.</audio><a href="https://www.soundhelix.com/" target="_blank" rel="noreferrer">About SoundHelix ↗</a></div></section>
+      <section className="stats-band wrap reveal" aria-label="Concept figures">
+        <div className="section-kicker"><span className="asterisk">✳</span> VELVET BY THE NUMBERS <span className="section-index">/ CONCEPT FIGURES</span></div>
+        <div className="stats-grid">
+          <div className="stat"><strong><Counter to={128} /></strong><span>films in rotation</span></div>
+          <div className="stat"><strong><Counter to={46} /></strong><span>independent creators</span></div>
+          <div className="stat"><strong><Counter to={12400} suffix="+" /></strong><span>members, concept</span></div>
+          <div className="stat"><strong><Counter to={92} suffix="%" /></strong><span>return after dark</span></div>
+        </div>
+      </section>
+      <section className="testimonials wrap" aria-label="Illustrative testimonials">
+        <div className="section-kicker"><span className="asterisk">✳</span> MEMBERS / WORD OF MOUTH</div>
+        <div className="testimonials-grid reveal">
+          <figure className="testimonial"><blockquote>“Velvet is the only place that feels designed for how I actually watch — slowly, late, and with the lights down.”</blockquote><figcaption><span className="t-avatar">ML</span><div><strong>Mara L.</strong><small>Member · concept</small></div></figcaption></figure>
+          <figure className="testimonial"><blockquote>“The curation is unreal. Nothing loud, nothing rushed — just beautiful films I didn’t know I needed.”</blockquote><figcaption><span className="t-avatar">JK</span><div><strong>Jules K.</strong><small>Member · concept</small></div></figcaption></figure>
+          <figure className="testimonial"><blockquote>“I came for one film and stayed for the whole mood. The journal alone is worth the visit.”</blockquote><figcaption><span className="t-avatar">AR</span><div><strong>Ana R.</strong><small>Member · concept</small></div></figcaption></figure>
+        </div>
+        <p className="testimonials-note">ILLUSTRATIVE TESTIMONIALS · FICTIONAL MEMBERS · WRITTEN FOR THIS DESIGN PROTOTYPE</p>
+      </section>
       <section className="membership-section wrap"><VelvetShader className="membership-shader" tone="ember" speed={0.4} /><div className="membership-glow" /><div className="membership-content"><div className="section-kicker"><Crown size={15} fill="currentColor" /> THE VELVET EXPERIENCE</div><h2>Good things happen<br /><em>after dark.</em></h2><p>More of what moves you. Unlimited access to exclusive films, your favorite creators, and a world made just for you.</p><button className="primary-cta" onClick={() => setModal('premium')}>Enter velvet premium <ArrowRight size={18} /></button></div><div className="membership-perks"><div><span>01</span><p>Unlimited films</p></div><div><span>02</span><p>Exclusive originals</p></div><div><span>03</span><p>Ad-free always</p></div><div><span>04</span><p>Made for you</p></div></div></section>
     </main> : page === 'journal' || page === 'help' ? <MorePages page={page} navigate={navigate} /> : <InteriorPages page={page} initialGenre={browseMood} films={films} creators={creatorList} saved={saved} toggleSave={toggleSave} openFilm={openFilm} navigate={navigate} chooseCreator={chooseCreator} openPremium={() => setModal('premium')} search={search} setSearch={setSearch} />}
     <button className={'back-to-top ' + (showBackToTop ? 'show' : '')} onClick={() => lenisRef.current ? lenisRef.current.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'auto' })} aria-label="Back to top"><ArrowRight size={18} /></button>
