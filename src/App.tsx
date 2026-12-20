@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import InteriorPages, { type Page } from './InteriorPages'
-import MorePages from './MorePages'
+import MorePages, { articles } from './MorePages'
 import { ArrowDown, ArrowRight, Bookmark, Check, ChevronDown, ChevronRight, CirclePlay, Clock3, Crown, LockKeyhole, Menu, Play, Search, SlidersHorizontal, Sparkles, Volume2, X } from 'lucide-react'
 import './index.css'
 import './interior.css'
@@ -219,7 +219,7 @@ function App() {
 
       <section className="spotlight wrap reveal" aria-label="Creator spotlight"><div className="spotlight-image"><img src={`${import.meta.env.BASE_URL}creators/p02.jpg`} alt="Kenji Watanabe, cinematographer" loading="lazy" /><span>CREATOR SPOTLIGHT / 003</span></div><div className="spotlight-copy"><div className="section-kicker"><span className="asterisk">✳</span> IN FOCUS</div><h2>The eye of <em>Kenji Watanabe.</em></h2><p className="spotlight-cred">Two-time Aperture Prize laureate · Tokyo</p><p className="spotlight-bio">Kenji is a magician with a single source. Whether it is a kitchen bulb or a Tokyo skyline, he finds the frame where light becomes character — and he waits, patiently, for the moment the room agrees with him. Directors book him for his patience; editors love him for his coverage.</p><blockquote className="spotlight-quote">“Light is not what you see. It is what you choose to leave in the dark.”<cite>— KENJI WATANABE · CONCEPT PROFILE</cite></blockquote><div className="spotlight-tags"><span>Natural light</span><span>Anamorphic</span><span>City symphonies</span></div><button className="outline-cta" onClick={() => navigate('creators')}>Meet the collective <ArrowRight size={18} /></button></div></section>
 
-      <section className="journal-teaser wrap reveal"><div className="journal-teaser-image"><img src={img(34215537, 1100, 750)} alt="Filmmakers working with a camera on set" loading="lazy" /><span>THE VELVET JOURNAL / 006</span></div><div className="journal-teaser-copy"><div className="section-kicker"><span className="asterisk">✳</span> STORIES BEHIND THE FEELING</div><h2>There's more to the <em>story.</em></h2><p>Notes on light, atmosphere, curiosity, and the art of a night well spent. Go a little deeper with the velvet journal.</p><button className="outline-cta" onClick={() => navigate('journal')}>Read the journal <ArrowRight size={18} /></button></div></section>
+      <section className="journal-teaser wrap reveal"><div className="journal-teaser-image"><img src={img(34215537, 1100, 750)} alt="Filmmakers working with a camera on set" loading="lazy" /><span>THE VELVET JOURNAL / 006</span></div><div className="journal-teaser-copy"><div className="section-kicker"><span className="asterisk">✳</span> STORIES BEHIND THE FEELING</div><h2>There's more to the <em>story.</em></h2><p>Notes on light, atmosphere, curiosity, and the art of a night well spent. Go a little deeper with the velvet journal.</p><div className="teaser-notes">{articles.slice(0, 4).map(a => <button key={a.slug} onClick={() => navigate('journal')}><span>{a.date}</span><strong>{a.title}</strong><ArrowRight size={14} /></button>)}</div><button className="outline-cta" onClick={() => navigate('journal')}>Read the journal <ArrowRight size={18} /></button></div></section>
 
 <section className="fullbleed reveal" aria-label="Editorial interlude">
         <img src={`${import.meta.env.BASE_URL}fullbleed-silk.jpg`} alt="Silhouette by a window above the city at night" loading="lazy" />
