@@ -25,3 +25,15 @@ The workflow in `.github/workflows/deploy.yml` type-checks, builds, and deploys 
 Theme 02 includes reconstructed Browse, Creators, Live, Originals, Pricing, About, Help and demo account/application views, based on the supplied partial source and screenshot. Its persistent audio player streams a sample track. The Eros palette control is in its footer. These views are not the original missing source files. All accounts, live streams, pricing, creator applications, and safety operations are nonfunctional prototypes; no forms are transmitted or stored. Do not enter sensitive personal data.
 
 Theme 02 uses one Lenis instance for wheel scrolling, with a native reduced-motion fallback and automatic cleanup when switching designs. Its Field Notes are original editorial copy, not a real publication. Stock reels and SoundHelix audio are externally hosted; verify rights before production use.
+
+## Premium motion layer
+
+An original animation layer on top of the prototype:
+
+- **WebGL ambient shader** (`src/VelvetShader.tsx`) — hand-written domain-warped FBM GLSL in the velvet ember/rose palette. Mounts in the Theme 01 hero (screen-blended over the photo), the membership panel, and the Theme 02 editor's-quote section. Pauses off screen, renders one static frame under `prefers-reduced-motion`, DPR-capped, full WebGL cleanup on unmount.
+- **Silk reveals** — all scroll reveals upgraded to rise + blur with expo easing, column cascades on film grids, perk/card staggers in both themes.
+- **Scroll parallax** — hero photo and copy drift at different rates, driven by the Lenis scroll callback (`--hero-y` / `--hero-copy-y`).
+- **Micro-interactions** — CTA light sweep, arrow slides, nav underline draw-in, film-card lift, theme-swap crossfade, slim ember scrollbar.
+- **Type** — Clash Display (free, [Fontshare](https://fontshare.com)) for kickers, labels and strips.
+
+Design inspiration for the motion language: [godly.website](https://godly.website) and the shader/component catalogs at [scrolltide.co](https://scrolltide.co). All shader code here is original.
