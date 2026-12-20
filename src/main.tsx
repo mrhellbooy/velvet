@@ -28,8 +28,10 @@ function Root() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.matchMedia('(pointer: fine)').matches) return;
     const selector = '.primary-cta,.premium-button,.outline-cta,.t2-gold,.t2-outline';
+    const glow = document.getElementById('cursorGlow');
     let active: HTMLElement | null = null;
     const onMove = (e: PointerEvent) => {
+      if (glow) glow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       const target = (e.target as HTMLElement | null)?.closest?.(selector) as HTMLElement | null;
       if (target !== active) { if (active) active.style.transform = ''; active = target; }
       if (!target) return;
@@ -38,13 +40,14 @@ function Root() {
       const dy = (e.clientY - (r.top + r.height / 2)) / Math.max(1, r.height / 2);
       target.style.transform = `translate(${(dx * 5).toFixed(1)}px, ${(dy * 4 - 2).toFixed(1)}px)`;
     };
-    const clear = () => { if (active) { active.style.transform = ''; active = null; } };
+    const clear = () => { if (active) { active.style.transform = ''; active = null; } if (glow) glow.style.transform = 'translate3d(-9999px,-9999px,0)'; };
     window.addEventListener('pointermove', onMove, { passive: true });
     document.addEventListener('pointerleave', clear);
     return () => { window.removeEventListener('pointermove', onMove); document.removeEventListener('pointerleave', clear); clear(); };
   }, []);
 
   return <>
+    <div className="cursor-glow" id="cursorGlow" aria-hidden="true" />
     {intro && <div className="intro-splash" aria-hidden="true"><span className="splash-mark">velvet<span className="splash-dot">.</span></span><span className="splash-line" /></div>}
     <button className="theme-switch" onClick={switchTheme} aria-label={`Switch to theme ${theme === '1' ? '2' : '1'}`}>VIEW THEME {theme === '1' ? '02' : '01'} ↗</button>
     <div className="theme-swap" key={theme}>{theme === '1' ? <App /> : <ThemeTwo />}</div>
