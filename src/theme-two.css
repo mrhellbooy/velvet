@@ -35,3 +35,14 @@
   .t2-in .t2-card,.t2-in .t2-featured-card,.t2-in .t2-collection,.t2-in .t2-values-grid>article,.t2-in .t2-journal-grid>article,.t2-in .t2-panel{animation:none!important}
   .t2-card:hover,.t2-featured-card:hover,.t2-collection:hover{transform:none!important}
 }
+
+/* ============ CONTENT ADDITION — THEME 02 STATS ============ */
+.t2-stats{padding:95px 5% 75px;border-top:1px solid #221a16}
+.t2-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#221a16;border:1px solid #221a16;margin-top:36px}
+.t2-stats-grid>div{background:#0e0b0b;padding:38px 28px 34px;display:flex;flex-direction:column;gap:12px;transition:background .4s ease}
+.t2-stats-grid>div:hover{background:#141010}
+.t2-stats-grid strong{font-family:'Clash Display','Manrope',sans-serif;font-weight:600;font-size:clamp(40px,4.5vw,64px);color:#e1c69c;line-height:1;letter-spacing:-.02em}
+.t2-stats-grid .counter-suffix{color:#e1c69c;opacity:.75}
+.t2-stats-grid span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8d8071;font-weight:700}
+@media (max-width:900px){.t2-stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion: reduce){.t2-stats-grid>div{transition:none}}
